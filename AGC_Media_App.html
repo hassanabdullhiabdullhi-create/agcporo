@@ -343,6 +343,24 @@
             object-fit: cover;
             border: 1px solid #444;
         }
+
+        .otp-in {
+            width: 60px;
+            height: 70px;
+            background: #222;
+            border: 2px solid #444;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            outline: none;
+        }
+
+        .otp-in:focus {
+            border-color: var(--primary);
+        }
+
         /* TikTok Glitch Logo */
         .glitch-wrapper {
             display: flex;
@@ -359,7 +377,8 @@
             cursor: pointer;
         }
 
-        .glitch::before, .glitch::after {
+        .glitch::before,
+        .glitch::after {
             content: "AGC PRO";
             position: absolute;
             top: 0;
@@ -384,15 +403,30 @@
         }
 
         @keyframes glitch-anim {
-            0% { clip: rect(31px, 9999px, 94px, 0); }
-            5% { clip: rect(70px, 9999px, 71px, 0); }
+            0% {
+                clip: rect(31px, 9999px, 94px, 0);
+            }
+
+            5% {
+                clip: rect(70px, 9999px, 71px, 0);
+            }
+
             /* ... more steps ... */
-            100% { clip: rect(67px, 9999px, 34px, 0); }
+            100% {
+                clip: rect(67px, 9999px, 34px, 0);
+            }
         }
+
         @keyframes glitch-anim2 {
+
             /* simplified for brevity but functional */
-            0% { clip: rect(10px, 9999px, 20px, 0); }
-            100% { clip: rect(80px, 9999px, 90px, 0); }
+            0% {
+                clip: rect(10px, 9999px, 20px, 0);
+            }
+
+            100% {
+                clip: rect(80px, 9999px, 90px, 0);
+            }
         }
 
         /* Live Stream Enhancements */
@@ -413,7 +447,7 @@
         }
 
         .live-comment {
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             padding: 5px 12px;
             border-radius: 10px;
             font-size: 13px;
@@ -422,16 +456,38 @@
             width: fit-content;
         }
 
-        @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
 
         /* PULSE LIVE TAG */
         .pulse {
             animation: pulse-red 1.5s infinite;
         }
+
         @keyframes pulse-red {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+            }
         }
 
         /* Floating Hearts */
@@ -444,9 +500,74 @@
             pointer-events: none;
             z-index: 1000;
         }
+
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-300px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Gifts Grid */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gift-card {
+            background: #222;
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .gift-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .gift-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .gift-price {
+            font-size: 12px;
+            color: gold;
+            font-weight: bold;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--light);
+            font-weight: bold;
         }
     </style>
 </head>
@@ -499,6 +620,9 @@
         <div style="padding:0 25px;">
             <button class="btn" style="height:70px; font-size:20px;" onclick="app.startLive()" id="t-start-live">📡 Fara
                 Live Streaming</button>
+            <button class="btn" onclick="app.openGifts()"
+                style="background:#f1c40f; color:#000; margin-top:15px; height:60px; font-size:18px;">🎁 Tura Kyauta
+                (Send Gift)</button>
         </div>
     </div>
 
@@ -510,14 +634,131 @@
 
     <div id="view-profile" class="page">
         <div style="padding:50px; text-align:center;">
-            <img id="u-img"
-                style="width:140px; height:140px; border-radius:50%; border:6px solid var(--primary); margin-bottom:25px; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+            <div style="position:relative; display:inline-block;">
+                <img id="u-img"
+                    style="width:140px; height:140px; border-radius:50%; border:6px solid var(--primary); margin-bottom:25px; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+                <div onclick="app.changeAvatar()"
+                    style="position:absolute; bottom:30px; right:5px; background:var(--primary); width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; border:3px solid var(--bg);">
+                    📸</div>
+            </div>
             <h2 id="u-name" style="font-size:28px;">User</h2>
-            <p id="t-profile-desc" style="color:var(--light); font-size:15px; margin-bottom:45px;">Mamba a duniyar AGC
+            <p id="t-profile-desc" style="color:var(--light); font-size:15px; margin-bottom:25px;">Mamba a duniyar AGC
                 Media</p>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-num">10,000</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">1,000</div>
+                    <div class="stat-label">Following</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">45.5k</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="app.openGifts()" style="background:#f1c40f; color:#000; margin-bottom:20px;">🎁
+                Kyauta (Gifts)</button>
             <button class="btn" onclick="app.copyInvite()" id="t-invite-btn"
                 style="margin-bottom:20px; background:#222; border:1px solid #444;">Copy Invite Link 🔗</button>
             <button class="btn" style="background:#ff4757;" onclick="app.logout()">Logout 🚪</button>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="view-login" class="page"
+        style="padding:40px; justify-content:center; background:linear-gradient(135deg, #000 0%, #121212 100%); position:fixed; top:0; left:0; width:100%; height:100%; z-index:8000;">
+        <div style="text-align:center; margin-bottom:50px;">
+            <div class="glitch-wrapper" style="transform: scale(1.5); margin-bottom:20px;">
+                <div class="glitch" data-text="AGC PRO">AGC PRO</div>
+            </div>
+            <p style="color:var(--light); font-weight:600;" id="t-welcome">Barka da zuwa AGC Global!</p>
+        </div>
+
+        <div id="login-form">
+            <div style="display:flex; flex-direction:column; gap:15px;">
+                <button class="btn" style="background:#ffffff; color:#000;" onclick="app.authType('google')">
+                    <img src="https://www.google.com/favicon.ico" style="width:20px;"> Login with Google
+                </button>
+                <button class="btn" style="background:#444;" onclick="app.authType('phone')">
+                    📞 Continue with Phone
+                </button>
+                <div style="display:flex; align-items:center; gap:10px; margin:10px 0;">
+                    <div style="flex:1; height:1px; background:#333;"></div>
+                    <span style="color:#666; font-size:12px;">OR</span>
+                    <div style="flex:1; height:1px; background:#333;"></div>
+                </div>
+                <input type="text" id="login-name" class="input-box" placeholder="Shigar da sunan ka..."
+                    style="margin-bottom:0;">
+                <button class="btn" onclick="app.login()">Get Started 🚀</button>
+            </div>
+        </div>
+
+        <div id="phone-form" style="display:none;">
+            <h3 style="margin-bottom:20px; text-align:center;">Shigar da Lambar Wayar ka</h3>
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <select class="input-box" style="width:100px; padding:0 10px; margin:0;">
+                    <option>+234</option>
+                    <option>+227</option>
+                    <option>+966</option>
+                </select>
+                <input type="tel" id="u-phone" class="input-box" placeholder="0801234..." style="margin:0; flex:1;">
+            </div>
+            <button class="btn" onclick="app.sendOTP()">Tura Lambar Sirri (OTP)</button>
+            <p onclick="app.authType('main')"
+                style="text-align:center; margin-top:20px; color:var(--primary); cursor:pointer;">Koma Baya</p>
+        </div>
+
+        <div id="otp-form" style="display:none;">
+            <h3 style="margin-bottom:20px; text-align:center;">Shigar da Lambar OTP</h3>
+            <p style="text-align:center; font-size:13px; color:var(--light); margin-bottom:20px;">Mun tura lambobi 4
+                zuwa wayar ka</p>
+            <div style="display:flex; gap:15px; justify-content:center; margin-bottom:25px;">
+                <input type="number" class="otp-in" maxlength="1"
+                    oninput="if(this.value.length>1)this.value=this.value.slice(0,1)">
+                <input type="number" class="otp-in" maxlength="1">
+                <input type="number" class="otp-in" maxlength="1">
+                <input type="number" class="otp-in" maxlength="1">
+            </div>
+            <button class="btn" onclick="app.verifyOTP()">Verify & Login</button>
+        </div>
+    </div>
+
+    <!-- GIFTS MODAL -->
+    <div id="gift-modal" class="modal">
+        <div class="modal-body">
+            <h2 style="text-align:center; margin-bottom:20px;">Tura Kyauta 🎁</h2>
+            <div class="gifts-grid">
+                <div class="gift-card" onclick="app.sendGift('🌹', 'Rose')">
+                    <div class="gift-icon">🌹</div>
+                    <div class="gift-price">1 Coin</div>
+                </div>
+                <div class="gift-card" onclick="app.sendGift('🦁', 'Lion')">
+                    <div class="gift-icon">🦁</div>
+                    <div class="gift-price">10,000 Coins</div>
+                </div>
+                <div class="gift-card" onclick="app.sendGift('👑', 'Crown')">
+                    <div class="gift-icon">👑</div>
+                    <div class="gift-price">5,000 Coins</div>
+                </div>
+                <div class="gift-card" onclick="app.sendGift('🚗', 'Car')">
+                    <div class="gift-icon">🚗</div>
+                    <div class="gift-price">2,000 Coins</div>
+                </div>
+                <div class="gift-card" onclick="app.sendGift('💎', 'Diamond')">
+                    <div class="gift-icon">💎</div>
+                    <div class="gift-price">500 Coins</div>
+                </div>
+                <div class="gift-card" onclick="app.sendGift('⚡', 'Flash')">
+                    <div class="gift-icon">⚡</div>
+                    <div class="gift-price">10 Coins</div>
+                </div>
+            </div>
+            <button class="btn" style="background:#333; margin-top:25px;"
+                onclick="document.getElementById('gift-modal').style.display='none'">Soke (Cancel)</button>
         </div>
     </div>
 
@@ -635,10 +876,61 @@
             },
 
             login: () => {
-                const val = document.getElementById('login-in').value || 'User';
-                app.u = { id: 'u_' + Date.now(), name: val, avatar: 'https://i.pravatar.cc/150?u=' + val };
+                const val = document.getElementById('login-name').value;
+                if (!val) return alert("Don Allah shigar da sunan ka!");
+                app.u = { id: 'u_' + Date.now(), name: val, avatar: 'https://i.pravatar.cc/150?u=' + val, phone: app.curPhone || '' };
                 localStorage.setItem('agc_u', JSON.stringify(app.u));
                 location.reload();
+            },
+
+            authType: (type) => {
+                document.getElementById('login-form').style.display = type === 'main' ? 'block' : 'none';
+                document.getElementById('phone-form').style.display = type === 'phone' ? 'block' : 'none';
+                document.getElementById('otp-form').style.display = 'none';
+                if (type === 'google') alert("Redirecting to Google Auth...");
+            },
+
+            sendOTP: () => {
+                const p = document.getElementById('u-phone').value;
+                if (p.length < 8) return alert("Lambar wayar bata cika ba!");
+                app.curPhone = p;
+                document.getElementById('phone-form').style.display = 'none';
+                document.getElementById('otp-form').style.display = 'block';
+            },
+
+            verifyOTP: () => {
+                // Mock verification
+                document.getElementById('otp-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('login-name').focus();
+                alert("An tabbatar da lambar ka! Yanzu zabi sunan da kake so ka bayyana dashi.");
+            },
+
+            changeAvatar: () => {
+                const n = prompt("Sanya sabon link na hoton ka:");
+                if (n) {
+                    app.u.avatar = n;
+                    localStorage.setItem('agc_u', JSON.stringify(app.u));
+                    app.upUI();
+                }
+            },
+
+            openGifts: () => document.getElementById('gift-modal').style.display = 'flex',
+
+            sendGift: (icon, name) => {
+                alert(`An tura ${name} ${icon} cikin nasara! ✨`);
+                document.getElementById('gift-modal').style.display = 'none';
+
+                // If in live, show animation
+                if (document.getElementById('view-live').classList.contains('active')) {
+                    const h = document.createElement('div');
+                    h.className = 'heart';
+                    h.innerHTML = icon;
+                    h.style.fontSize = '80px';
+                    h.style.left = '40%';
+                    document.getElementById('view-live').appendChild(h);
+                    setTimeout(() => h.remove(), 2000);
+                }
             },
 
             logout: () => { localStorage.removeItem('agc_u'); location.reload(); },
@@ -767,7 +1059,7 @@
                 const btn = document.getElementById('t-start-live');
                 btn.disabled = true;
                 btn.innerText = "Connecting...";
-                
+
                 navigator.mediaDevices.getUserMedia({ video: true, audio: false })
                     .then(stream => {
                         const video = document.getElementById('live-video-stream');
@@ -776,28 +1068,28 @@
                         document.getElementById('live-screen').style.display = 'none';
                         document.getElementById('live-tag').style.display = 'block';
                         btn.style.display = 'none';
-                        
+
                         // Mock Comments
                         const comments = [
-                            "Sannu!", "Masha Allah 🔥", "Ikon Allah", "Gaskiya app din nan ya hadu", 
+                            "Sannu!", "Masha Allah 🔥", "Ikon Allah", "Gaskiya app din nan ya hadu",
                             "Ina son wannan live din", "AGC PRO is the best!", "Daga Kano nake kallo",
                             "Muna tare!", "❤️🚀🔥", "Kai! Professional ne wannan"
                         ];
                         setInterval(() => {
-                            if(document.getElementById('view-live').classList.contains('active')) {
+                            if (document.getElementById('view-live').classList.contains('active')) {
                                 const container = document.getElementById('live-comments');
                                 const c = document.createElement('div');
                                 c.className = 'live-comment';
-                                c.innerHTML = `<b>User_${Math.floor(Math.random()*999)}:</b> ${comments[Math.floor(Math.random()*comments.length)]}`;
+                                c.innerHTML = `<b>User_${Math.floor(Math.random() * 999)}:</b> ${comments[Math.floor(Math.random() * comments.length)]}`;
                                 container.appendChild(c);
-                                if(container.children.length > 5) container.removeChild(container.firstChild);
-                                
+                                if (container.children.length > 5) container.removeChild(container.firstChild);
+
                                 // Floating Heart
-                                if(Math.random() > 0.5) {
+                                if (Math.random() > 0.5) {
                                     const h = document.createElement('div');
                                     h.className = 'heart';
-                                    h.innerHTML = ['❤️','💖','✨','🔥'][Math.floor(Math.random()*4)];
-                                    h.style.left = (Math.random()*80 + 10) + '%';
+                                    h.innerHTML = ['❤️', '💖', '✨', '🔥'][Math.floor(Math.random() * 4)];
+                                    h.style.left = (Math.random() * 80 + 10) + '%';
                                     document.getElementById('view-live').appendChild(h);
                                     setTimeout(() => h.remove(), 2000);
                                 }
